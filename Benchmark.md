@@ -1,10 +1,15 @@
 ### How to run benchmarks for this gem's features
 
-This runs some benchmarks
+There is some benchmarks
 
 ```console
-$ bundle exec rake benchmark
-(The results will be shown)
+$ ❯ rake --tasks | grep 'benchmark'
+rake benchmark/core_instance_methods.rb   # Rough benchmark for core_instance_methods.rb
+rake benchmark/extra_instance_methods.rb  # Rough benchmark for extra_instance_methods.rb
+rake benchmark/generators.rb              # Rough benchmark for generators.rb
+rake benchmark/sample.rb                  # Rough benchmark for sample.rb
+rake benchmark/sort.rb                    # Rough benchmark for sort.rb
+rake benchmark_with_other_gems            # Compare generating String performance with other gems
 ```
 
 ### How to compare with other gem's performance
