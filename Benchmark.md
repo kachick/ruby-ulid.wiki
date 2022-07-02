@@ -3,7 +3,7 @@
 There is some benchmarks
 
 ```console
-$ ❯ rake --tasks | grep 'benchmark'
+$ rake --tasks | grep 'benchmark'
 rake benchmark/core_instance_methods.rb   # Rough benchmark for core_instance_methods.rb
 rake benchmark/extra_instance_methods.rb  # Rough benchmark for extra_instance_methods.rb
 rake benchmark/generators.rb              # Rough benchmark for generators.rb
