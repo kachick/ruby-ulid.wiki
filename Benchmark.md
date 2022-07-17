@@ -22,10 +22,24 @@ $ rake benchmark_with_other_gems
 ```
 
 <details>
-<summary>One of the result at 2022/07/02 on my machine</summary>
+<summary>One of the result at 0.6.0.pre - 2022/07/18 on my machine</summary>
+
+See [#213](https://github.com/kachick/ruby-ulid/pull/213) for further detail
 
 ```plaintext
 ❯ rake benchmark_with_other_gems
+------------------------------------------------------------------------
+#### kachick - ruby-ulid(This one)
+cd ./benchmark/compare_with_othergems/kachick
+bundle install --quiet
+bundle exec ruby -v ./generate.rb
+ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
+Warming up --------------------------------------
+         ULID.encode    12.363k i/100ms
+Calculating -------------------------------------
+         ULID.encode    119.758k (±14.3%) i/s -    593.424k in   5.071896s
+"`ruby-ulid gem (this one) - 0.6.0.pre` generated products: 832041 - sample: [\"01G86TFTMSMAYPX24J3NWBYB3N\", \"01G86TFW3TS0YSNR3RY6E5SRDF\", \"01G86TFSH3YM4FCQB5W4VARCZV\", \"01G86TFX92QKAJXC3ADCA1J662\", \"01G86TFV0QYWNKD2NHH88YW57H\"]"
+cd -
 ------------------------------------------------------------------------
 #### rafaelsales - ulid
 cd ./benchmark/compare_with_othergems/rafaelsales
@@ -33,10 +47,10 @@ bundle install --quiet
 bundle exec ruby -v ./generate.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-       ULID.generate     8.919k i/100ms
+       ULID.generate     9.128k i/100ms
 Calculating -------------------------------------
-       ULID.generate     80.622k (±11.1%) i/s -    401.355k in   5.047834s
-"`ulid gem - 1.3.0` generated products: 573918 - sample: [\"01G6ZNWY4H3RQKZ932YQ5HN3FS\", \"01G6ZNX0A33CG77AK2V3CXGWDJ\", \"01G6ZNWYZR8EH83EA0JSRSZ5MY\", \"01G6ZNWX37JAP85DWW179854DB\", \"01G6ZNWZEY279CRX1E5VAYTNAV\"]"
+       ULID.generate     82.906k (±11.0%) i/s -    410.760k in   5.026247s
+"`ulid gem - 1.3.0` generated products: 585831 - sample: [\"01G86TG68FGBY0VCGENC9YC3NT\", \"01G86TG6A788TJQ8BB29MQYS2Q\", \"01G86TG7JNWXWP5G1NDSS8K00J\", \"01G86TG54JVTPN4ZNNWQYCVVEE\", \"01G86TG3S0RPSMRM1EYGPDJX9D\"]"
 cd -
 ------------------------------------------------------------------------
 #### abachman - ulid-ruby
@@ -45,26 +59,13 @@ bundle install --quiet
 bundle exec ruby -v ./generate.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-       ULID.generate     7.191k i/100ms
+       ULID.generate     7.454k i/100ms
 Calculating -------------------------------------
-       ULID.generate     65.522k (± 9.4%) i/s -    330.786k in   5.094999s
-"`ulid-ruby gem - 1.0.2` generated products: 468231 - sample: [\"01G6ZNX5R0S15TWQVBVTSFE0G2\", \"01G6ZNXAKHZF4KPE3DE9ZGRFWT\", \"01G6ZNXAEQXZ2JM3VX8JJDWMHZ\", \"01G6ZNX65RX61EWSHJC5Y6JEJ9\", \"01G6ZNX82WERQP9JTTBFKJP7V7\"]"
-cd -
-------------------------------------------------------------------------
-#### kachick - ruby-ulid(This one)
-cd ./benchmark/compare_with_othergems/kachick
-bundle install --quiet
-bundle exec ruby -v ./generate.rb
-ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
-Warming up --------------------------------------
-  ULID.generate.to_s     6.262k i/100ms
-Calculating -------------------------------------
-  ULID.generate.to_s     55.851k (±11.5%) i/s -    275.528k in   5.002936s
-"`ruby-ulid gem (this one) - 0.4.0` generated products: 395963 - sample: [\"01G6ZNXDRP1V807PR4HQMJKEA1\", \"01G6ZNXJZTKR5RY7Y4EP4RZG3K\", \"01G6ZNXH2X6TKXZC7MH9SY2A1B\", \"01G6ZNXEFZ8HPRP4H8RRW8JW3Z\", \"01G6ZNXCQ4EKH02XE76EN484CR\"]"
+       ULID.generate     67.697k (±10.4%) i/s -    335.430k in   5.011842s
+"`ulid-ruby gem - 1.0.2` generated products: 475505 - sample: [\"01G86TGA3T4HWA3MR4YDQSS4NV\", \"01G86TGE7BZJMDKPDMJCH9F00X\", \"01G86TGAA4414FF9GG1AV2M8HX\", \"01G86TGFKZXWFP06XAMW5V57Q5\", \"01G86TGAFER6BH0Q3DVJW5EAWD\"]"
 cd -
 ```
 
 </details>
 
-I have an excuse, This gem does not aim `faster than other`. 😋 
-So I think the results are acceptable.
+This gem does not aim `faster than others`. However it works faster! ⚡ 
