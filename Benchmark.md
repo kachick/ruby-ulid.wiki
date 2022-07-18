@@ -21,7 +21,9 @@ $ rake benchmark_with_other_gems
 (Do not use `bundle exec`!)
 ```
 
-See [#213](https://github.com/kachick/ruby-ulid/pull/213) for further detail
+See [#213](https://github.com/kachick/ruby-ulid/pull/213) and [215](https://github.com/kachick/ruby-ulid/pull/215) for further detail
+
+Below is a snapshot on 2022-07-18 with 0.6.0.pre
 
 ```plaintext
 ❯ rake benchmark_with_other_gems
