@@ -21,56 +21,9 @@ $ rake benchmark_with_other_gems
 (Do not use `bundle exec`!)
 ```
 
-See [#213](https://github.com/kachick/ruby-ulid/pull/213) and [215](https://github.com/kachick/ruby-ulid/pull/215) for further detail
+See [#213](https://github.com/kachick/ruby-ulid/pull/213), [215](https://github.com/kachick/ruby-ulid/pull/215) and [217](https://github.com/kachick/ruby-ulid/pull/217)  for further detail
 
-Below is a snapshot on 2022-07-18 with 0.6.0.pre
-
-```plaintext
-❯ rake benchmark_with_other_gems
-------------------------------------------------------------------------
-#### kachick - ruby-ulid(This one)
-cd ./benchmark/compare_with_othergems/kachick
-bundle install --quiet
-bundle exec ruby -v ./generate.rb
-ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
-Warming up --------------------------------------
-         ULID.encode    12.363k i/100ms
-Calculating -------------------------------------
-         ULID.encode    119.758k (±14.3%) i/s -    593.424k in   5.071896s
-"`ruby-ulid gem (this one) - 0.6.0.pre` generated products: 832041 - sample: [\"01G86TFTMSMAYPX24J3NWBYB3N\", \"01G86TFW3TS0YSNR3RY6E5SRDF\", \"01G86TFSH3YM4FCQB5W4VARCZV\", \"01G86TFX92QKAJXC3ADCA1J662\", \"01G86TFV0QYWNKD2NHH88YW57H\"]"
-cd -
-------------------------------------------------------------------------
-#### rafaelsales - ulid
-cd ./benchmark/compare_with_othergems/rafaelsales
-bundle install --quiet
-bundle exec ruby -v ./generate.rb
-ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
-Warming up --------------------------------------
-       ULID.generate     9.128k i/100ms
-Calculating -------------------------------------
-       ULID.generate     82.906k (±11.0%) i/s -    410.760k in   5.026247s
-"`ulid gem - 1.3.0` generated products: 585831 - sample: [\"01G86TG68FGBY0VCGENC9YC3NT\", \"01G86TG6A788TJQ8BB29MQYS2Q\", \"01G86TG7JNWXWP5G1NDSS8K00J\", \"01G86TG54JVTPN4ZNNWQYCVVEE\", \"01G86TG3S0RPSMRM1EYGPDJX9D\"]"
-cd -
-------------------------------------------------------------------------
-#### abachman - ulid-ruby
-cd ./benchmark/compare_with_othergems/abachman
-bundle install --quiet
-bundle exec ruby -v ./generate.rb
-ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
-Warming up --------------------------------------
-       ULID.generate     7.454k i/100ms
-Calculating -------------------------------------
-       ULID.generate     67.697k (±10.4%) i/s -    335.430k in   5.011842s
-"`ulid-ruby gem - 1.0.2` generated products: 475505 - sample: [\"01G86TGA3T4HWA3MR4YDQSS4NV\", \"01G86TGE7BZJMDKPDMJCH9F00X\", \"01G86TGAA4414FF9GG1AV2M8HX\", \"01G86TGFKZXWFP06XAMW5V57Q5\", \"01G86TGAFER6BH0Q3DVJW5EAWD\"]"
-cd -
-```
-
-```ruby
-irb(main):002:0> Rational(119.758, 82.906).to_f
-=> 1.4445034135044508
-irb(main):003:0> Rational(119.758, 67.697).to_f
-=> 1.7690296468085733
-```
+Below is a snapshot results on 2022-07-18 with 0.6.1
 
 ```
 ❯ rake benchmark_with_other_gems
@@ -78,18 +31,32 @@ irb(main):003:0> Rational(119.758, 67.697).to_f
 #### kachick - ruby-ulid(This one)
 cd ./benchmark/compare_with_othergems/kachick
 bundle install --quiet
+bundle exec ruby -v ./generate.rb
+ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
+Warming up --------------------------------------
+         ULID.encode    13.497k i/100ms
+Calculating -------------------------------------
+         ULID.encode    131.752k (±13.3%) i/s -    647.856k in   5.014971s
+"`ruby-ulid gem (this one) - 0.6.0` generated products: 913897 - sample: [\"01G88KZ6D66KFZ3QZ1ZFKZ330D\", \"01G88KZ1WCYZ6NAXDBT38KWYGF\", \"01G88KZ1S9QGHJD27M9GT6K15Z\", \"01G88KZ6WJ4W55EGZDEHBEKQN2\", \"01G88KZ3W1ECHVN6G5AARA18XH\"]"
 bundle exec ruby -v ./parser.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-    ULID.decode_time    16.458k i/100ms
+    ULID.decode_time    19.776k i/100ms
 Calculating -------------------------------------
-    ULID.decode_time    160.777k (±32.3%) i/s -    740.610k in   5.134636s
-"`ruby-ulid gem (this one) - 0.6.0.pre` generated products: 1052719 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
+    ULID.decode_time    180.260k (±33.6%) i/s -    810.816k in   5.097711s
+"`ruby-ulid gem (this one) - 0.6.0` generated products: 1179199 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
 cd -
 ------------------------------------------------------------------------
 #### rafaelsales - ulid
 cd ./benchmark/compare_with_othergems/rafaelsales
 bundle install --quiet
+bundle exec ruby -v ./generate.rb
+ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
+Warming up --------------------------------------
+       ULID.generate     9.510k i/100ms
+Calculating -------------------------------------
+       ULID.generate     85.104k (± 9.7%) i/s -    427.950k in   5.080611s
+"`ulid gem - 1.3.0` generated products: 607605 - sample: [\"01G88KZHHFWA9MKZ7CP1VY3FWD\", \"01G88KZNPMCPE05RWQ3G20YX14\", \"01G88KZNDQ065B0KX06XY6F7N3\", \"01G88KZPYXC42YMGBZ48W0GP3Q\", \"01G88KZNMRPZK6B9FCNM3FYEYC\"]"
 bundle exec ruby -v ./parser.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 "`ulid gem - 1.3.0` does not have parsers yet"
@@ -98,19 +65,31 @@ cd -
 #### abachman - ulid-ruby
 cd ./benchmark/compare_with_othergems/abachman
 bundle install --quiet
+bundle exec ruby -v ./generate.rb
+ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
+Warming up --------------------------------------
+       ULID.generate     7.618k i/100ms
+Calculating -------------------------------------
+       ULID.generate     68.014k (±10.0%) i/s -    342.810k in   5.093891s
+"`ulid-ruby gem - 1.0.2` generated products: 492143 - sample: [\"01G88KZW1YSK8EZNQZZK9D81Q2\", \"01G88KZWC2ZX424X7YNH9K9YHA\", \"01G88KZWM857H1Z0VKA4ECVEFB\", \"01G88KZZ6KCZ6KKZQWW38FK56E\", \"01G88KZVXNSVP47TZ0VYW7ZSHS\"]"
 bundle exec ruby -v ./parser.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-           ULID.time     5.826k i/100ms
+           ULID.time     6.687k i/100ms
 Calculating -------------------------------------
-           ULID.time     60.871k (±13.4%) i/s -    302.952k in   5.077365s
-"`ulid-ruby gem - 1.0.2` generated products: 417283 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
+           ULID.time     66.250k (±12.5%) i/s -    327.663k in   5.035046s
+"`ulid-ruby gem - 1.0.2` generated products: 453381 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
 cd -
 ```
 
 ```ruby
-irb(main):001:0> Rational(160.777, 60.871).to_f
-=> 2.6412741699659934
+irb(main):001:0> Rational(131.752, 85.104).to_f
+=> 1.5481293476217335
+irb(main):002:0> Rational(131.752, 68.014).to_f
+=> 1.937130590760726
+irb(main):003:0> Rational(180.260, 66.250).to_f
+=> 2.7209056603773583
 ```
+
 
 This project does not prioritize the speed. However it actually works faster than others! :zap:⚡ 
