@@ -21,9 +21,6 @@ $ rake benchmark_with_other_gems
 (Do not use `bundle exec`!)
 ```
 
-<details>
-<summary>One of the result at 0.6.0.pre - 2022/07/18 on my machine</summary>
-
 See [#213](https://github.com/kachick/ruby-ulid/pull/213) for further detail
 
 ```plaintext
@@ -73,6 +70,45 @@ irb(main):003:0> Rational(119.758, 67.697).to_f
 => 1.7690296468085733
 ```
 
-</details>
+```
+❯ rake benchmark_with_other_gems
+------------------------------------------------------------------------
+#### kachick - ruby-ulid(This one)
+cd ./benchmark/compare_with_othergems/kachick
+bundle install --quiet
+bundle exec ruby -v ./parser.rb
+ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
+Warming up --------------------------------------
+    ULID.decode_time    16.458k i/100ms
+Calculating -------------------------------------
+    ULID.decode_time    160.777k (±32.3%) i/s -    740.610k in   5.134636s
+"`ruby-ulid gem (this one) - 0.6.0.pre` generated products: 1052719 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
+cd -
+------------------------------------------------------------------------
+#### rafaelsales - ulid
+cd ./benchmark/compare_with_othergems/rafaelsales
+bundle install --quiet
+bundle exec ruby -v ./parser.rb
+ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
+"`ulid gem - 1.3.0` does not have parsers yet"
+cd -
+------------------------------------------------------------------------
+#### abachman - ulid-ruby
+cd ./benchmark/compare_with_othergems/abachman
+bundle install --quiet
+bundle exec ruby -v ./parser.rb
+ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
+Warming up --------------------------------------
+           ULID.time     5.826k i/100ms
+Calculating -------------------------------------
+           ULID.time     60.871k (±13.4%) i/s -    302.952k in   5.077365s
+"`ulid-ruby gem - 1.0.2` generated products: 417283 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
+cd -
+```
 
-This gem does not aim `faster than others`. However it works faster! ⚡ 
+```ruby
+irb(main):001:0> Rational(160.777, 60.871).to_f
+=> 2.6412741699659934
+```
+
+This project does not prioritize the speed. However it actually works faster than others! :zap:⚡ 
