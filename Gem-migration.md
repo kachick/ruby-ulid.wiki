@@ -47,4 +47,4 @@ NOTE: In version before `1.0.2`, timestamps might not be correct value.
 
 ---
 
-**See also [[Benchmark]].
+See also [[Benchmark]] for comparing speeds.
