@@ -66,6 +66,13 @@ Calculating -------------------------------------
 cd -
 ```
 
+```ruby
+irb(main):002:0> Rational(119.758, 82.906).to_f
+=> 1.4445034135044508
+irb(main):003:0> Rational(119.758, 67.697).to_f
+=> 1.7690296468085733
+```
+
 </details>
 
 This gem does not aim `faster than others`. However it works faster! ⚡ 
