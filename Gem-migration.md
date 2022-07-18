@@ -27,7 +27,7 @@ Major methods can be replaced as below.
 
 ```diff
 -ULID.generate
-+ULID.generate.to_s
++ULID.encode
 -ULID.at(time)
 +ULID.at(time).to_s
 -ULID.time(string)
