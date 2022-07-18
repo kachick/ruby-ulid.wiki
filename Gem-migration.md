@@ -9,7 +9,7 @@ So you can replace the code as below
 
 ```diff
 -ULID.generate
-+ULID.generate.to_s
++ULID.encode
 ```
 
 NOTE: In version before `1.3.0`, timestamps might not be correct value.
@@ -31,7 +31,7 @@ Major methods can be replaced as below.
 -ULID.at(time)
 +ULID.at(time).to_s
 -ULID.time(string)
-+ULID.parse(string).to_time
++ULID.decode_time(string)
 -ULID.min_ulid_at(time)
 +ULID.min(time).to_s
 -ULID.max_ulid_at(time)
