@@ -29,13 +29,13 @@ Major methods can be replaced as below.
 -ULID.generate
 +ULID.encode
 -ULID.at(time)
-+ULID.at(time).to_s
++ULID.at(time).encode
 -ULID.time(string)
 +ULID.decode_time(string)
 -ULID.min_ulid_at(time)
-+ULID.min(time).to_s
++ULID.min(time).encode
 -ULID.max_ulid_at(time)
-+ULID.max(time).to_s
++ULID.max(time).encode
 ```
 
 NOTE: In version before `1.0.2`, timestamps might not be correct value.
