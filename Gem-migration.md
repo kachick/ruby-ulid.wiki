@@ -47,4 +47,4 @@ NOTE: In version before `1.0.2`, timestamps might not be correct value.
 
 ---
 
-**This gem is `NOT` providing faster string generators than others.** See also [[Benchmark]] if your system requires severe performance for ID generation.
+**See also [[Benchmark]].
