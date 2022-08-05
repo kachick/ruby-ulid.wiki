@@ -23,7 +23,7 @@ $ rake benchmark_with_other_gems
 
 See [#213](https://github.com/kachick/ruby-ulid/pull/213), [215](https://github.com/kachick/ruby-ulid/pull/215) and [217](https://github.com/kachick/ruby-ulid/pull/217)  for further detail
 
-Below is a snapshot results on 2022-07-18 with 0.6.1
+Below is a snapshot results on 2022-08-05 with 0.7.0
 
 ```
 ❯ rake benchmark_with_other_gems
@@ -34,17 +34,17 @@ bundle install --quiet
 bundle exec ruby -v ./generate.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-         ULID.encode    13.497k i/100ms
+         ULID.encode    12.682k i/100ms
 Calculating -------------------------------------
-         ULID.encode    131.752k (±13.3%) i/s -    647.856k in   5.014971s
-"`ruby-ulid gem (this one) - 0.6.0` generated products: 913897 - sample: [\"01G88KZ6D66KFZ3QZ1ZFKZ330D\", \"01G88KZ1WCYZ6NAXDBT38KWYGF\", \"01G88KZ1S9QGHJD27M9GT6K15Z\", \"01G88KZ6WJ4W55EGZDEHBEKQN2\", \"01G88KZ3W1ECHVN6G5AARA18XH\"]"
+         ULID.encode    121.187k (±14.3%) i/s -    596.054k in   5.042449s
+"`ruby-ulid gem (this one) - 0.7.0` generated products: 839137 - sample: [\"01G9Q01S1RMP1ZEPZF9TMVMSX5\", \"01G9Q01K649XQC9M4CAGAENSQ7\", \"01G9Q01PVW5T293MV5D9T9TKP7\", \"01G9Q01JDKSHCHQR3KRGVX0T8D\", \"01G9Q01QJYXNJTX9NCP3665MV6\"]"
 bundle exec ruby -v ./parser.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-    ULID.decode_time    19.776k i/100ms
+    ULID.decode_time    14.275k i/100ms
 Calculating -------------------------------------
-    ULID.decode_time    180.260k (±33.6%) i/s -    810.816k in   5.097711s
-"`ruby-ulid gem (this one) - 0.6.0` generated products: 1179199 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
+    ULID.decode_time    144.323k (±27.9%) i/s -    670.925k in   5.005166s
+"`ruby-ulid gem (this one) - 0.7.0` generated products: 959021 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
 cd -
 ------------------------------------------------------------------------
 #### rafaelsales - ulid
@@ -53,10 +53,10 @@ bundle install --quiet
 bundle exec ruby -v ./generate.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-       ULID.generate     9.510k i/100ms
+       ULID.generate     8.363k i/100ms
 Calculating -------------------------------------
-       ULID.generate     85.104k (± 9.7%) i/s -    427.950k in   5.080611s
-"`ulid gem - 1.3.0` generated products: 607605 - sample: [\"01G88KZHHFWA9MKZ7CP1VY3FWD\", \"01G88KZNPMCPE05RWQ3G20YX14\", \"01G88KZNDQ065B0KX06XY6F7N3\", \"01G88KZPYXC42YMGBZ48W0GP3Q\", \"01G88KZNMRPZK6B9FCNM3FYEYC\"]"
+       ULID.generate     74.763k (±10.7%) i/s -    376.335k in   5.095863s
+"`ulid gem - 1.3.0` generated products: 533863 - sample: [\"01G9Q023JQXA5XXEFHP10P0DDN\", \"01G9Q023AF5XFRJJ62H0R6K9AN\", \"01G9Q0297ASWNKVKXY377MSRV4\", \"01G9Q029HEQ8DRF5DK70638JVQ\", \"01G9Q027TX31PVM3WD9NZX777M\"]"
 bundle exec ruby -v ./parser.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 "`ulid gem - 1.3.0` does not have parsers yet"
@@ -68,27 +68,27 @@ bundle install --quiet
 bundle exec ruby -v ./generate.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-       ULID.generate     7.618k i/100ms
+       ULID.generate     6.795k i/100ms
 Calculating -------------------------------------
-       ULID.generate     68.014k (±10.0%) i/s -    342.810k in   5.093891s
-"`ulid-ruby gem - 1.0.2` generated products: 492143 - sample: [\"01G88KZW1YSK8EZNQZZK9D81Q2\", \"01G88KZWC2ZX424X7YNH9K9YHA\", \"01G88KZWM857H1Z0VKA4ECVEFB\", \"01G88KZZ6KCZ6KKZQWW38FK56E\", \"01G88KZVXNSVP47TZ0VYW7ZSHS\"]"
+       ULID.generate     61.254k (± 9.1%) i/s -    305.775k in   5.037210s
+"`ulid-ruby gem - 1.0.2` generated products: 432465 - sample: [\"01G9Q02DZ12FXF8W8VY2TG4AS6\", \"01G9Q02GV57J3KAC15XSWK63PT\", \"01G9Q02FMK85AD6165RZ3WJ0JR\", \"01G9Q02GX6FA28PG3GZK2T9NQN\", \"01G9Q02FNF8JQAJZQGVDMRKVV6\"]"
 bundle exec ruby -v ./parser.rb
 ruby 3.1.2p20 (2022-04-12 revision 4491bb740a) [x86_64-linux]
 Warming up --------------------------------------
-           ULID.time     6.687k i/100ms
+           ULID.time     5.773k i/100ms
 Calculating -------------------------------------
-           ULID.time     66.250k (±12.5%) i/s -    327.663k in   5.035046s
-"`ulid-ruby gem - 1.0.2` generated products: 453381 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
+           ULID.time     55.385k (±10.5%) i/s -    277.104k in   5.056638s
+"`ulid-ruby gem - 1.0.2` generated products: 390693 - sample: [2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC, 2021-04-27 17:27:22.826 UTC]"
 cd -
 ```
 
 ```ruby
-irb(main):001:0> Rational(131.752, 85.104).to_f
-=> 1.5481293476217335
-irb(main):002:0> Rational(131.752, 68.014).to_f
-=> 1.937130590760726
-irb(main):003:0> Rational(180.260, 66.250).to_f
-=> 2.7209056603773583
+irb(main):002:0> Rational(121.187, 74.763).to_f
+=> 1.6209488650803203
+irb(main):003:0> Rational(121.187, 61.254).to_f
+=> 1.9784340614490483
+irb(main):004:0> Rational(144.323, 55.385).to_f
+=> 2.605813848514941
 ```
 
 
