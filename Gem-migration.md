@@ -29,7 +29,7 @@ Major methods can be replaced as below.
 -ULID.generate
 +ULID.encode
 -ULID.at(time)
-+ULID.at(time).encode
++ULID.encode(moment: time)
 -ULID.time(string)
 +ULID.decode_time(string)
 -ULID.min_ulid_at(time)
