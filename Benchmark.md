@@ -93,3 +93,5 @@ irb(main):004:0> Rational(144.323, 55.385).to_f
 
 
 This project does not prioritize the speed. However it actually works faster than others! :zap:⚡ 
+
+NOTE - 2023-03-07: In Ruby 3.1.3 returns same-ish result, but Ruby 3.2.1 makes slower my gem 🤔 
